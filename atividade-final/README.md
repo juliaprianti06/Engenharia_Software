@@ -20,9 +20,10 @@ pytest -q
 
 ## Maior bug resolvido
 
-O principal bug foi o limite mensal continuar consumido por uma despesa
-estornada. A regra foi corrigida para ignorar entradas estornadas no cálculo
-do total do mês, permitindo uma nova despesa após o estorno sem ultrapassar o
-limite.
+O principal bug foi tratar o valor exatamente no limite de uma faixa de
+cashback como pertencente à faixa anterior. A regra foi corrigida para que
+R$ 100,00 receba 2% e R$ 500,00 receba 5%, sempre usando o percentual da faixa
+superior nos pontos de transição. O comportamento é coberto por
+`test_transition_value_uses_upper_tier`.
 
 O PostgreSQL deve conter uma tabela `ledger_entries` com as colunas `id`, `description`, `amount`, `benefit`, `occurred_on` e `reversed`. A conexão é fornecida ao `PostgresRepository` por uma factory, mantendo SQL fora de `AccountLedger`.
