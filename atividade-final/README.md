@@ -8,11 +8,21 @@ Decisões das lacunas do enunciado:
 - O repositório de produção é `src.repository.PostgresRepository`; os testes usam `InMemoryRepository` como test double. Não há SQLite.
 - Foram incluídos seis cenários de borda: zero, negativo, valor exato do limite mensal, ultrapassagem sem persistência, estorno idempotente e mudança de mês.
 
-Para executar os testes, instale as dependências opcionais de teste e rode `pytest`:
+## Execução dos testes
+
+Na raiz do repositório, instale as dependências e execute:
 
 ```text
+cd atividade-final
 pip install -e ".[test]"
-pytest
+pytest -q
 ```
+
+## Maior bug resolvido
+
+O principal bug foi o limite mensal continuar consumido por uma despesa
+estornada. A regra foi corrigida para ignorar entradas estornadas no cálculo
+do total do mês, permitindo uma nova despesa após o estorno sem ultrapassar o
+limite.
 
 O PostgreSQL deve conter uma tabela `ledger_entries` com as colunas `id`, `description`, `amount`, `benefit`, `occurred_on` e `reversed`. A conexão é fornecida ao `PostgresRepository` por uma factory, mantendo SQL fora de `AccountLedger`.
